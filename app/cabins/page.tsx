@@ -1,6 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
-import { Container } from "@/components/ui/container";
+import { Booking } from "@/components/sections/booking";
 import { Hero } from "@/components/sections/hero";
 import { Intro } from "@/components/sections/intro";
 import { cabins } from "@/components/sections/cabins-data";
@@ -49,16 +49,9 @@ export default function CabinsPage() {
         <span className="block">Одинаково продуманные.</span>
       </TextTitlePage>
       {/* Future amenities belong here, before the independent booking section. */}
-      <section id="booking" aria-labelledby="cabins-booking-heading" className="py-(--space-section)">
-        <Container>
-          <h2 id="cabins-booking-heading">Бронирование</h2>
-          {/* TODO(booking): verified provider documentation and property ID. */}
-          <p className="text-body mt-(--space-large)">
-            Здесь будет модуль «Бронируй Онлайн». Бронирование на этой странице
-            пока недоступно.
-          </p>
-        </Container>
-      </section>
+      <div id="booking">
+        <Booking />
+      </div>
     </SiteShell>
   );
 }
