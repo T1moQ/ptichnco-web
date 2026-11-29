@@ -1,6 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Booking } from "@/components/sections/booking";
+import { Amenities } from "@/components/sections/amenities";
 import { Hero } from "@/components/sections/hero";
 import { Intro } from "@/components/sections/intro";
 import { cabins } from "@/components/sections/cabins-data";
@@ -48,7 +49,7 @@ export default function CabinsPage() {
         <span className="block">Разные внутри.</span>{" "}
         <span className="block">Одинаково продуманные.</span>
       </TextTitlePage>
-      {/* Future amenities belong here, before the independent booking section. */}
+      <Amenities />
       <div id="booking">
         <Booking />
       </div>
