@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/hero";
 import { Intro } from "@/components/sections/intro";
 import { cabins } from "@/components/sections/cabins-data";
 import { Lodge } from "@/components/sections/lodge";
+import { TextTitlePage } from "@/components/sections/text-title-page";
 import cabinsPhoto from "@/public/images/Фото 06.05.2026, 12 57 36.jpg";
 
 const title = "Наши дома | Ptich&Co";
@@ -43,16 +44,21 @@ export default function CabinsPage() {
         subtitle="для тех кто ценит спокойный отдых, комфорт и единение с природой"
       />
       {cabins.map((lodge) => <Lodge key={lodge.slug} lodge={lodge} />)}
-      <Container className="py-(--space-section)">
-        <section aria-labelledby="cabins-booking-heading" className="mt-(--space-section)">
+      <TextTitlePage variant="editorial" headingId="cabins-statement-heading">
+        <span className="block">Разные внутри.</span>{" "}
+        <span className="block">Одинаково продуманные.</span>
+      </TextTitlePage>
+      {/* Future amenities belong here, before the independent booking section. */}
+      <section id="booking" aria-labelledby="cabins-booking-heading" className="py-(--space-section)">
+        <Container>
           <h2 id="cabins-booking-heading">Бронирование</h2>
           {/* TODO(booking): verified provider documentation and property ID. */}
           <p className="text-body mt-(--space-large)">
             Здесь будет модуль «Бронируй Онлайн». Бронирование на этой странице
             пока недоступно.
           </p>
-        </section>
-      </Container>
+        </Container>
+      </section>
     </SiteShell>
   );
 }

@@ -7,8 +7,10 @@ import provenceBed from "@/public/images/cabins/provans/Фото 06.05.2026, 12 
 import provenceTerrace from "@/public/images/cabins/provans/Фото 06.05.2026, 12 34 31.jpg";
 import provenceCups from "@/public/images/cabins/provans/Фото 06.05.2026, 12 36 35.jpg";
 import nizhniyInterior from "@/public/images/cabins/nizhniy/04A27CEE-F518-4515-9FD0-04DF22BC7633_1_201_a.jpeg";
+import listyaInterior from "@/public/images/cabins/listya/Фото 06.05.2026, 13 05 59.jpg";
+import listyaKey from "@/public/images/cabins/listya/Фото 06.05.2026, 13 05 04.jpg";
 
-export type LodgeComposition = "portraits-right" | "wide-left" | "stacked-below-right" | "wide-below-left";
+export type LodgeComposition = "portraits-right" | "wide-left" | "stacked-below-right" | "wide-below-left" | "asymmetric-below-center";
 
 export type LodgePhoto = {
   image: StaticImageData;
@@ -85,5 +87,24 @@ export const cabins: readonly LodgeData[] = [
     ],
     slug: "nizhniy",
     composition: "wide-below-left",
+  },
+  {
+    name: "Листья",
+    subtitle: "Дом с собственной деталью.",
+    description: ["В центре интерьера — необычное панно ручной работы."],
+    photos: [
+      {
+        image: listyaInterior,
+        alt: "Кровать с зелёным покрывалом и настенное панно в доме «Листья»",
+        desktopObjectPosition: "center 60%",
+      },
+      {
+        image: listyaKey,
+        alt: "Ключ от дома «Листья» с брелоком в виде листа на ладони",
+        desktopObjectPosition: "center 60%",
+      },
+    ],
+    slug: "listya",
+    composition: "asymmetric-below-center",
   },
 ];
