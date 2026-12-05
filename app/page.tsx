@@ -25,7 +25,9 @@ export default function Home() {
   return (
     <SiteShell overlayHeader>
       <Hero />
-      <Booking />
+      <Booking
+        experimentalWidget={process.env.BOOKING_WIDGET_EXPERIMENT === "true"}
+      />
       <Intro />
       <LodgesStickyScroll />
       <TextTitlePage />
