@@ -3,6 +3,7 @@ import duplexLivingRoom from "@/public/images/cabins/duplex/Фото 30.04.2026,
 import duplexBathroom from "@/public/images/cabins/duplex/Фото 30.04.2026, 04 53 27.jpg";
 import duplexDome from "@/public/images/cabins/duplex/Фото 30.04.2026, 04 51 35.jpg";
 import gzhelInterior from "@/public/images/cabins/gzhel/Фото 06.05.2026, 12 52 00.jpg";
+import provenceHero from "@/public/images/cabins/provans/Фото 06.05.2026, 12 33 56.jpg";
 import provenceBed from "@/public/images/cabins/provans/Фото 06.05.2026, 12 35 20.jpg";
 import provenceTerrace from "@/public/images/cabins/provans/Фото 06.05.2026, 12 34 31.jpg";
 import provenceCups from "@/public/images/cabins/provans/Фото 06.05.2026, 12 36 35.jpg";
@@ -24,6 +25,12 @@ export type LodgeData = {
   subtitle: string;
   description: readonly string[];
   photos: readonly [LodgePhoto, ...LodgePhoto[]];
+  // Detail-page overrides leave the catalogue's compositions and crops intact.
+  // The first detail photo is the Hero; up to three following photos form
+  // the desktop mini gallery. Mobile shows the entire array in the Hero.
+  detailPhotos?: readonly [LodgePhoto, ...LodgePhoto[]];
+  detailedDescription?: readonly string[];
+  characteristics?: readonly { label: string; value: string }[];
   slug: string;
   composition?: LodgeComposition;
 };
@@ -36,6 +43,9 @@ export const cabins: readonly LodgeData[] = [
       "Самый просторный из наших аилов. Купол высотой 5,5 метров создаёт огромное воздушное пространство — тот случай, когда фотография не совсем передаёт ощущение внутри.",
       "Место, где вы проведёте романтический отпуск, свадебное путешествие, выходные без детей.",
     ],
+    detailedDescription: [
+      "Место, где вы с удовольствием проведёте романтический отпуск, свадебное путешествие или выходные без детей! Аил чётко зонирован: гостиная расположена на нижнем уровне, спальня — на верхнем. В интерьере предусмотрено несколько сценариев освещения и акцентные розовые детали. Если вы любите розовый цвет так же, как и мы, то дополнительно получите ещё и цветотерапию!",
+    ],
     photos: [
       { image: duplexLivingRoom, alt: "Розовый диван и обеденный стол у окна в Дуплексе" },
       { image: duplexBathroom, alt: "Раковина и зеркало у окна в ванной Дуплекса" },
@@ -47,6 +57,9 @@ export const cabins: readonly LodgeData[] = [
     name: "Гжель",
     subtitle: "Белый и голубой.",
     description: ["Светлый уютный интерьер с характерными деталями в стиле гжель."],
+    detailedDescription: [
+      "Воздушный, светлый интерьер в бело-голубых цветах Гжели с милыми деталями ручной работы. На первом уровне расположены объединённые гостиная, спальня и обеденная зона, на втором — спальное место. А на небольшой террасе открывается незабываемый вид на горы, реку и закат.",
+    ],
     photos: [
       {
         image: gzhelInterior,
@@ -60,6 +73,26 @@ export const cabins: readonly LodgeData[] = [
     name: "Прованс",
     subtitle: "Лёгкость и простота.",
     description: ["Воздушный, спокойный интерьер с самым лучшим видом на луг и горы."],
+    detailedDescription: [
+      "Необыкновенный дом с высотой купола 5,5 м в самой высокой точке! Это даёт огромное воздушное пространство над головой, дарит глубокий сон и расширяет пространство внутри и снаружи. На верхнем уровне расположилась чил-аут зона со спальным местом — дети будут в восторге!",
+    ],
+    characteristics: [
+      { label: "Площадь со вторым этажом", value: "39 м²" },
+      { label: "Высота купола", value: "5,5 м" },
+      { label: "Количество гостей", value: "до 4" },
+      { label: "Спальные места", value: "2" },
+    ],
+    detailPhotos: [
+      {
+        image: provenceHero,
+        alt: "Кровать, зеркала в деревянных рамах и вешалки в доме «Прованс»",
+        objectPosition: "34% center",
+        desktopObjectPosition: "center 48%",
+      },
+      { image: provenceBed, alt: "Кровать и настенные светильники в доме «Прованс»" },
+      { image: provenceTerrace, alt: "Обеденный стол у стеклянной двери на террасу в доме «Прованс»" },
+      { image: provenceCups, alt: "Голубые и белые чашки на деревянной полке в доме «Прованс»" },
+    ],
     photos: [
       { image: provenceBed, alt: "Кровать и настенные светильники в доме «Прованс»" },
       {
@@ -77,6 +110,9 @@ export const cabins: readonly LodgeData[] = [
     name: "Нижний",
     subtitle: "Современный и спокойный.",
     description: ["Лучший аил для любителей уединённого отдыха: вы будете видеть то же, что и жители других домов, а вас на террасе не увидит никто."],
+    detailedDescription: [
+      "Дом с самым удачным расположением для интровертов! Он находится на территории ниже других аилов, поэтому максимальная приватность и великолепный вид вам обеспечены. Интересные интерьерные находки делают пребывание в домике запоминающимся и приятным.",
+    ],
     photos: [
       {
         image: nizhniyInterior,
@@ -92,6 +128,9 @@ export const cabins: readonly LodgeData[] = [
     name: "Листья",
     subtitle: "Дом с собственной деталью.",
     description: ["В центре интерьера — необычное панно ручной работы."],
+    detailedDescription: [
+      "Изюминка и центр притяжения в этом аиле — роскошное одноимённое панно ручной работы! Необычные светильники, запах дерева, забавные интерьерные детали и текстиль — всё настраивает на спокойный отдых и релакс.",
+    ],
     photos: [
       {
         image: listyaInterior,

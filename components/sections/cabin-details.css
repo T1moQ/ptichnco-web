@@ -1,0 +1,71 @@
+/* Local geometry from the supplied single-cabin PNGs: Hero 1440×719 / 320×600,
+ * mini gallery 1440×468, About mobile exported at 4×. Shared tokens stay intact. */
+.cabin-hero {
+  position: relative;
+  height: 37.5rem;
+  color: #222;
+}
+
+.cabin-hero__title {
+  position: absolute;
+  inset-inline: var(--space-medium);
+  top: 46%;
+  display: grid;
+  gap: var(--space-small);
+  text-align: center;
+}
+
+.cabin-about {
+  padding-block: var(--space-large) 2.5rem;
+}
+
+.cabin-about__columns {
+  display: grid;
+  gap: 2rem;
+  margin-top: var(--space-medium);
+}
+
+.cabin-about__details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-inline: var(--space-medium);
+}
+
+@media (min-width: 64rem) {
+  .cabin-hero {
+    height: auto;
+    aspect-ratio: 1440 / 719;
+  }
+
+  .cabin-hero > :first-child {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cabin-hero__title {
+    inset: auto 9.3% 12.5% auto;
+    max-width: 75%;
+    text-align: right;
+  }
+
+  .cabin-about {
+    padding-bottom: 3.75rem;
+  }
+
+  .cabin-about__columns {
+    grid-template-columns: minmax(0, 630fr) minmax(0, 644fr);
+    gap: 2rem;
+    padding-right: 3.875rem;
+    margin-top: var(--space-large);
+  }
+
+  .cabin-about__description {
+    padding-block: 2rem 3.25rem;
+  }
+
+  .cabin-about__details {
+    padding-inline: 0;
+  }
+}

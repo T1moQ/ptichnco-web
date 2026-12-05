@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Amenities } from "@/components/sections/amenities";
 import { Booking } from "@/components/sections/booking";
 import { cabins } from "@/components/sections/cabins-data";
-import { Container } from "@/components/ui/container";
+import { AboutCabin, CabinHero, CabinMiniGallery } from "@/components/sections/cabin-details";
 
 // With Cache Components, wait for unknown params to resolve before sending a
 // fallback shell, so notFound() produces HTTP 404 rather than a streamed 200.
@@ -46,13 +46,10 @@ export default async function CabinPage({ params }: PageProps<"/cabins/[slug]">)
   const cabin = getCabin((await params).slug);
 
   return (
-    <SiteShell>
-      <section aria-labelledby="cabin-heading" className="bg-[#f7f5f0] py-(--space-section) text-center text-[#222]">
-        <Container className="max-w-[90rem]">
-          <h1 id="cabin-heading" className="text-heading-1">{cabin.name}</h1>
-          <p className="text-body mt-(--space-small)">{cabin.subtitle}</p>
-        </Container>
-      </section>
+    <SiteShell overlayHeader>
+      <CabinHero cabin={cabin} />
+      <CabinMiniGallery cabin={cabin} />
+      <AboutCabin cabin={cabin} />
       <Amenities />
       <div id="booking">
         <Booking />

@@ -9,13 +9,17 @@ export function LodgeGallery({
   name,
   photos,
   composition = "portraits-right",
-}: Pick<LodgeData, "name" | "photos" | "composition">) {
+  variant = "catalogue",
+}: Pick<LodgeData, "name" | "photos" | "composition"> & {
+  variant?: "catalogue" | "hero";
+}) {
+  const isHero = variant === "hero";
   const wideLeft = composition === "wide-left";
   const stackedBelow = composition === "stacked-below-right";
   const wideBelow = composition === "wide-below-left";
   const asymmetricBelow = composition === "asymmetric-below-center";
   const galleryBelow = stackedBelow || wideBelow || asymmetricBelow;
-  const isSlider = photos.length > 1 && !stackedBelow;
+  const isSlider = photos.length > 1 && (isHero || !stackedBelow);
   const sizes = stackedBelow
     ? "(min-width: 1440px) 427px, (min-width: 1024px) calc((100vw - 160px) / 3), calc(100vw - 32px)"
     : wideBelow
@@ -59,6 +63,61 @@ export function LodgeGallery({
       left: Math.max(0, Math.min(photos.length - 1, target)) * track.clientWidth,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
+  }
+
+  const pagination = isSlider && (
+    <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center lg:hidden">
+      <div aria-hidden="true" className="flex h-6 items-center gap-2.5 rounded-full bg-black/20 px-4">
+        {photos.map(({ image }, index) => (
+          <span
+            key={image.src}
+            className={`h-2.5 rounded-full bg-[#797979] ${index === activeIndex ? "w-6" : "w-2.5"}`}
+          />
+        ))}
+      </div>
+      <span role="status" aria-atomic="true" className="sr-only">
+        Фото {activeIndex + 1} из {photos.length}
+      </span>
+    </div>
+  );
+
+  if (isHero) {
+    return (
+      <div className="relative h-full min-w-0">
+        <ol
+          ref={trackRef}
+          tabIndex={isSlider ? 0 : undefined}
+          aria-label={`Фотографии дома «${name}».${isSlider ? " Для пролистывания используйте стрелки влево и вправо." : ""}`}
+          onScroll={isSlider ? syncActiveSlide : undefined}
+          onKeyDown={isSlider ? onKeyDown : undefined}
+          className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline focus-visible:-outline-offset-4 [&::-webkit-scrollbar]:hidden lg:overflow-x-hidden"
+        >
+          {photos.map(({ image, alt, objectPosition, desktopObjectPosition }, index) => (
+            <li
+              key={image.src}
+              aria-label={`${index + 1} из ${photos.length}`}
+              className={`relative h-full min-w-0 shrink-0 basis-full snap-start snap-always${index > 0 ? " lg:hidden" : ""}`}
+            >
+              <Image
+                src={encodeStaticImage(image)}
+                alt={alt}
+                fill
+                sizes="100vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
+                placeholder="blur"
+                className="object-cover [object-position:var(--lodge-image-position)] lg:[object-position:var(--lodge-desktop-image-position)]"
+                style={{
+                  "--lodge-image-position": objectPosition ?? "center",
+                  "--lodge-desktop-image-position": desktopObjectPosition ?? objectPosition ?? "center",
+                } as CSSProperties}
+              />
+            </li>
+          ))}
+        </ol>
+        {pagination}
+      </div>
+    );
   }
 
   return (
@@ -119,21 +178,7 @@ export function LodgeGallery({
           </li>
         ))}
       </ol>
-      {isSlider && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center lg:hidden">
-          <div aria-hidden="true" className="flex h-6 items-center gap-2.5 rounded-full bg-black/20 px-4">
-            {photos.map(({ image }, index) => (
-              <span
-                key={image.src}
-                className={`h-2.5 rounded-full bg-[#797979] ${index === activeIndex ? "w-6" : "w-2.5"}`}
-              />
-            ))}
-          </div>
-          <span role="status" aria-atomic="true" className="sr-only">
-            Фото {activeIndex + 1} из {photos.length}
-          </span>
-        </div>
-      )}
+      {pagination}
     </div>
   );
 }
