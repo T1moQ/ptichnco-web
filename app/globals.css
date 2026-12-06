@@ -52,7 +52,7 @@
     padding-inline: var(--container-gutter);
   }
 
-  /* One provisional appearance; variants await approved button designs. */
+  /* Shared Button geometry stays unchanged; states use the polish tokens. */
   .ui-button {
     @apply text-ui;
     display: inline-flex;
@@ -62,7 +62,7 @@
     min-height: var(--control-min-height);
     max-width: 100%;
     padding: var(--space-small) var(--space-large);
-    border: 1px solid currentColor;
+    border: 1px solid transparent;
     border-radius: var(--control-radius);
     background: var(--action-background);
     color: var(--action-foreground);
@@ -70,11 +70,16 @@
     text-decoration: none;
     overflow-wrap: anywhere;
     cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
   }
+}
 
+/* State rules must also override caller-supplied bg/opacity utilities. */
+@layer utilities {
   .ui-button:focus-visible {
     outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset);
+    box-shadow: 0 0 0 var(--focus-offset) var(--background);
   }
 
   @media (hover: hover) {
@@ -84,7 +89,18 @@
   }
 
   .ui-button:disabled {
+    background: var(--action-disabled-background);
+    color: var(--action-foreground);
+    border-color: var(--action-disabled-border);
+    /* Keep a visible stroke even where an existing caller uses border-0. */
+    box-shadow: inset 0 0 0 1px var(--action-disabled-border);
     opacity: var(--control-disabled-opacity);
     cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition: none;
+    }
   }
 }

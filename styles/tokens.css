@@ -62,15 +62,17 @@
 
 @layer base {
   :root {
-    /* Confirmed Header control color; shared Button styling is unchanged. */
+    /* Brand accent and Button states from polish/Frame 11.png. */
     --header-control-color: #a7816a;
 
     /* TEMPORARY: scaffold neutrals, not approved Figma color tokens. */
     --background: #ffffff;
     --foreground: #171717;
-    --action-background: var(--foreground);
+    --action-background: var(--header-control-color);
     --action-foreground: var(--background);
-    --action-hover-background: #383838;
+    --action-hover-background: #75462a;
+    --action-disabled-background: #dadada;
+    --action-disabled-border: #959595;
     --focus-color: var(--foreground);
 
     /* TEMPORARY: spacing and geometry pending desktop/mobile layouts.
@@ -83,8 +85,8 @@
     --container-max-width: 48rem;
     --container-gutter: clamp(var(--space-medium), 4vw, var(--space-large));
     --control-min-height: 2.75rem;
-    --control-radius: 0.25rem;
-    --control-disabled-opacity: 0.5;
+    --control-radius: 0.75rem;
+    --control-disabled-opacity: 1;
     --focus-width: 2px;
     --focus-offset: 3px;
   }

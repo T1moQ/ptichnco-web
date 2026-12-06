@@ -1,0 +1,31 @@
+/* Mobile only: six tracks make three equal items and allow a partial row
+ * of one or two items to be centred without dummy elements. */
+@media (width < 64rem) {
+  .amenities-options {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-large) var(--space-small);
+    padding-block: var(--space-small) var(--space-medium);
+  }
+
+  .amenities-option {
+    grid-column: span 2;
+    min-width: 0;
+    flex-direction: column;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .amenities-option:last-child:nth-child(3n + 1) {
+    grid-column: 3 / span 2;
+  }
+
+  .amenities-option:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 2 / span 2;
+  }
+
+  .amenities-option[aria-pressed="true"] {
+    color: var(--header-control-color);
+  }
+}
