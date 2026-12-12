@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { encodeStaticImage } from "@/lib/static-image";
-import type { LodgeData } from "./cabins-data";
+import type { LodgeData } from "@/data/cabins";
 
 export function LodgeGallery({
   name,

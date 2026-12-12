@@ -2,8 +2,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { encodeStaticImage } from "@/lib/static-image";
-import type { LodgeData } from "./cabins-data";
-import { LodgeGallery } from "./lodge-gallery";
+import type { LodgeData } from "@/data/cabins";
+import { LodgeGallery } from "../gallery/lodge-gallery";
 import "./cabin-details.css";
 
 export function CabinHero({ cabin }: { cabin: LodgeData }) {

@@ -1,8 +1,15 @@
 # Ptich&Co — project context for development
 
-**Status:** consolidated working brief, draft v0.1 · **As of:** 17 November 2026 · **Owner/developer:** Timofey (Тимофей)
+**Status:** working brief; implementation and schedule updated 12 December 2026 · **Owner/developer:** Timofey (Тимофей)
 
 This file consolidates the September owner interview and requirements document with later Figma/design decisions from October–November 2026. It is intended for developers and coding agents. It is **not** proof that every item from the early requirements PDF has been designed or approved for the MVP.
+
+**Current instruction from Timofey:** no public launch in December. Prepare the
+project for release readiness by the end of December, then freeze development.
+Resume booking integration in January–February 2027 when external blockers are
+resolved. Do not implement an interim contact flow or change existing CTAs.
+Historical design decisions below remain unchanged; current routes and architecture
+are recorded in sections 3 and 6.
 
 ## 1. Source material and priority
 
@@ -39,18 +46,26 @@ The booking provider's audit reported occupancy 33%, ADR 8,417 RUB, RevPAR 3,689
 - Russian-language first release; plan architecture so English can be added later without a destructive rewrite.
 - Search-engine-friendly pages, optimized media, working mobile layouts and contacts.
 
-### Designed and discussed in detail by November
+### Implemented pages as of 12 December
 
-1. **Home (`/`)** — large Hero, short Intro, visual/sticky section, amenities, About/hosts, final booking CTA, footer. Exact content/order follows approved frames.
-2. **Houses catalogue (`/houses`, proposed route)** — spacious house sections with strong photography, compact descriptions and links to individual houses.
-3. **House detail (`/houses/[slug]`, proposed route)** — house Hero, photo gallery (with mobile swiping), 'О доме' description, characteristics/amenities, booking integration.
+1. **Home (`/`)** — Hero, booking placeholder, Intro, sticky stories, text/image statements, activities and final CTA, with shared Header/Footer.
+2. **Houses catalogue (`/cabins`)** — five house sections with individual photo compositions, descriptions, detail links, shared Amenities and booking placeholder.
+3. **House detail (`/cabins/[slug]`)** — one reusable template with Hero/mobile gallery, desktop mini gallery where photos are available, description, available characteristics, Amenities and booking placeholder.
+
+The five implemented slugs are `duplex`, `gzhel`, `provence`, `nizhniy` and `listya`
+(Дуплекс, Гжель, Прованс, Нижний, Листья). `/houses` was an earlier route proposal;
+do not rename the implemented URLs or inventory based on that proposal or historical
+working names. Catalogue and detail pages still have `noindex, follow`; sitemap
+contains only the homepage in the production site environment. These rules remain
+unchanged during the architectural refactor. Implementation is not content or
+visual sign-off; missing media and final approval are tracked separately.
 
 ### Present in the September v0.1 requirements, but scope/design to reconfirm
 
 - Retreats/group bookings (`/retreats`), About (`/about`), Contacts (`/contacts`), FAQ/rules (`/faq`), privacy/legal pages, testimonials, promotions/loyalty, map and local-area information.
 - A booking widget/search dates area, potentially also on catalogue pages.
 
-These are valid earlier product requirements, not permission for an agent to invent new pages or designs. Before implementation, agree with Timofey which should be part of the **December MVP** and which can follow. The September document suggested an extensive launch; November design progress focused first on Home, Houses and House Details.
+These are valid earlier product requirements, not permission for an agent to invent new pages or designs. Before implementation, agree with Timofey which belong to the first public release and which can follow. December is now preparation and development freeze, not public launch. The September document suggested an extensive launch; November design progress focused first on Home, Houses and House Details.
 
 ### Explicitly out of scope for v1 without a new decision
 
@@ -116,6 +131,16 @@ Some key photos are missing. The owner plans a new photoshoot at the start of th
 
 ## 5. Booking and conversion
 
+### Current implementation and pause
+
+- Integration is deferred until January–February 2027 for external reasons.
+- `components/booking/booking.tsx` preserves the existing placeholder and gates the existing `bronirui-widget.tsx` adapter on `NODE_ENV=development` plus an explicit opt-in.
+- Only the homepage passes `BOOKING_WIDGET_EXPERIMENT=true` as that opt-in. Production builds, including preview builds, cannot mount the adapter even when this flag is true.
+- Do not replace the placeholder with temporary forms/contact flows or change CTA behavior during this stage. No provider requests are part of the architectural refactor.
+- Before resuming: confirm access, trusted domains, provider documentation, module/house identifiers and lifecycle handling. Removing the development-only gate requires a separate reviewed implementation after integration testing; changing an environment flag is insufficient. See README for the existing experiment and its limitations.
+
+### Requirements for the future integration
+
 - The booking provider is **«Бронируй Онлайн»**. The existing widget/module and its payment route remain in use.
 - Important CTAs: booking button visible in the header and booking access for each house. Use Russian UI (`Забронировать`, `Проверить свободные даты` as appropriate).
 - The house detail should lead to booking the **selected** house whenever the provider permits deep links/parameters; verify provider capabilities rather than assume them.
@@ -132,11 +157,27 @@ Some key photos are missing. The owner plans a new photoshoot at the start of th
 - Prefer a small data-driven content model in TypeScript, shared components and one reusable `[slug]` template for individual houses.
 - No CMS or custom database initially.
 
+### Current architecture
+
+- `app/` remains at the root, with routing, metadata and page composition; `@/*` maps to the project root.
+- `components/layout/` contains SiteShell and Footer, with Header/HeaderMenu and their CSS grouped in `header/`. SiteShell is still instantiated by each page; its lifecycle is unchanged.
+- `components/ui/` contains Button, Container and NavigationLink.
+- `components/home/` contains homepage-only sections. Activities and sticky stories keep their local data/helpers/styles in `activities/` and `lodges-sticky-scroll/`.
+- `components/cabins/` contains Lodge, `cabin-details/` and `gallery/`. Gallery behavior and existing component/type names are unchanged in this iteration.
+- `components/shared/` contains Hero (`hero/`), Intro, TextTitlePage and Amenities (`amenities/`, including local data and CSS).
+- `components/booking/` contains the booking section and retained experimental adapter.
+- `data/cabins.ts` contains the house model and related types used by the catalogue, detail pages and metadata.
+- `lib/` retains SEO and static-image URL helpers; `styles/` retains design tokens. `app/globals.css` remains the global CSS entry point.
+- Direct imports, existing Server/Client boundaries and CSS import order are preserved. No barrel exports, extra architectural layers or new dependencies are introduced.
+
+Installed application versions are Next.js 16.4.6 and React/React DOM 19.3.0;
+the 19.3.1 entry above is historical. Exact dependencies remain in package-lock.json.
+
 ### Considered but not yet locked
 
 - GitHub + Vercel for repo/deployment.
 - Hosting heavy media with a CDN/Cloudinary or another image service instead of indiscriminately bundling huge originals.
-- Concrete route slugs and folder/module structure; choose after checking the real code and design.
+- Future provider mappings and final content approval; current route slugs and directory organization are recorded above and are not open for automatic renaming.
 
 ### Quality requirements
 
@@ -170,18 +211,17 @@ For the property, collect final text about hosts/history/activities, real contac
 - **15 November:** overall design approved by owner; minor polish, copy and media remain.
 - **16 November:** agreed target to start writing frontend code.
 - **17 November:** local `ptichnco-web` project initially has installed Next/React dependencies; Codex CLI `0.169.0` installed. Agent initialization/startup is underway; verified scaffold/code changes not yet known.
-- **Target MVP/release:** by **30 December 2026**, with earlier business target no later than 1 January 2027. This is a planning target, conditional on content/integration readiness—not a release guarantee.
+- **12 December update:** the homepage, catalogue and five detail pages are implemented. The current task is an architecture-only refactor plus a production guard for the retained booking experiment.
+- **End of December 2026:** prepare the project for release readiness and freeze development. No public release is planned in December; this supersedes the earlier 30 December / 1 January launch target.
+- **January–February 2027:** resume the external booking integration after provider blockers are resolved. Public launch requires separate approval and completion of the remaining checks.
 
-### Suggested implementation order (proposal, approve one stage at a time)
+### Current implementation sequence (approve one stage at a time)
 
-1. Scaffold/app setup, scripts, lint/build check, Git hygiene.
-2. Import Figma Foundations: fonts, text styles, colors, containers, spacing and responsive rules.
-3. Shared Header, Footer, buttons/links and layout primitives.
-4. Homepage in reviewed sections, starting with Hero.
-5. Houses catalogue and its mobile photo variations.
-6. Typed house data + reusable house details, galleries and booking placeholders.
-7. Actual booking provider integration and CTA checks.
-8. Missing approved content, SEO, analytics, legal pages, redirects, mobile QA and release review.
+1. Organize existing components/data by actual usage, preserve UI/behavior/CSS and prevent production activation of the booking experiment.
+2. Review gallery internals in a separate iteration; do not rewrite them during file moves.
+3. Agree the remaining technical debt, content and QA work before the development freeze. Design, accessibility, SEO and publication changes require separate scoped tasks.
+4. Resume the provider integration in January–February after external prerequisites are satisfied.
+5. Complete integration testing and the separately approved public-release checklist, including content, SEO, deployment and mobile QA.
 
 Additional sections from the September PDF must be separately prioritized before implementation; do not silently extend the MVP scope.
 
@@ -191,7 +231,7 @@ Additional sections from the September PDF must be separately prioritized before
 2. Final house inventory, names, slugs, attributes, rules and booking mappings.
 3. Final owner-authored Russian text, amenities list and missing photography.
 4. Approved Figma token values and which frames are the definitive implementation targets.
-5. Which additional September sections/pages (retreats, FAQ, about, contacts, reviews, loyalty) belong to the December MVP and which are deferred.
+5. Which additional September sections/pages (retreats, FAQ, about, contacts, reviews, loyalty) belong to the first public release and which are deferred; there is no December public launch.
 6. Final static-asset strategy and deployment/hosting selection.
 7. Legal copy, contacts, privacy/cookies consent and analytics implementation.
 8. Verified media rights, images/alt/crop variants and fallback rules.

@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/container";
 import { NavigationLink } from "@/components/ui/navigation-link";
-import type { LodgeData } from "./cabins-data";
-import { LodgeGallery } from "./lodge-gallery";
+import type { LodgeData } from "@/data/cabins";
+import { LodgeGallery } from "./gallery/lodge-gallery";
 
 export function Lodge({ lodge }: { lodge: LodgeData }) {
   const headingId = `lodge-${lodge.slug}-heading`;

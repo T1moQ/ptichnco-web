@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { sharedOpenGraph } from "@/lib/seo";
-import { Activities } from "@/components/sections/activities";
-import { BitePhrase } from "@/components/sections/bite-phrase";
-import { Booking } from "@/components/sections/booking";
-import { FinalCta } from "@/components/sections/final-cta";
-import { Hero } from "@/components/sections/hero";
-import { Intro } from "@/components/sections/intro";
-import { LodgesStickyScroll } from "@/components/sections/lodges-sticky-scroll";
-import { TextTitlePage } from "@/components/sections/text-title-page";
+import { Activities } from "@/components/home/activities/activities";
+import { BitePhrase } from "@/components/home/bite-phrase";
+import { Booking } from "@/components/booking/booking";
+import { FinalCta } from "@/components/home/final-cta";
+import { Hero } from "@/components/shared/hero/hero";
+import { Intro } from "@/components/shared/intro";
+import { LodgesStickyScroll } from "@/components/home/lodges-sticky-scroll/lodges-sticky-scroll";
+import { TextTitlePage } from "@/components/shared/text-title-page";
 
 const title = "Ptich&Co — отдых в Горном Алтае";
 const description =

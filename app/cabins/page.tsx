@@ -1,12 +1,12 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
-import { Booking } from "@/components/sections/booking";
-import { Amenities } from "@/components/sections/amenities";
-import { Hero } from "@/components/sections/hero";
-import { Intro } from "@/components/sections/intro";
-import { cabins } from "@/components/sections/cabins-data";
-import { Lodge } from "@/components/sections/lodge";
-import { TextTitlePage } from "@/components/sections/text-title-page";
+import { Booking } from "@/components/booking/booking";
+import { Amenities } from "@/components/shared/amenities/amenities";
+import { Hero } from "@/components/shared/hero/hero";
+import { Intro } from "@/components/shared/intro";
+import { cabins } from "@/data/cabins";
+import { Lodge } from "@/components/cabins/lodge";
+import { TextTitlePage } from "@/components/shared/text-title-page";
 import cabinsPhoto from "@/public/images/Фото 06.05.2026, 12 57 36.jpg";
 
 const title = "Наши дома | Ptich&Co";

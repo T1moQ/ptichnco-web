@@ -1,10 +1,10 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/site-shell";
-import { Amenities } from "@/components/sections/amenities";
-import { Booking } from "@/components/sections/booking";
-import { cabins } from "@/components/sections/cabins-data";
-import { AboutCabin, CabinHero, CabinMiniGallery } from "@/components/sections/cabin-details";
+import { Amenities } from "@/components/shared/amenities/amenities";
+import { Booking } from "@/components/booking/booking";
+import { cabins } from "@/data/cabins";
+import { AboutCabin, CabinHero, CabinMiniGallery } from "@/components/cabins/cabin-details/cabin-details";
 
 // With Cache Components, wait for unknown params to resolve before sending a
 // fallback shell, so notFound() produces HTTP 404 rather than a streamed 200.

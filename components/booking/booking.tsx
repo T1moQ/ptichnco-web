@@ -8,7 +8,8 @@ const bookingDetails = [
   { label: "Гости", value: "Укажите количество" },
 ];
 
-// Opt in only on the homepage while the provider integration is experimental.
+// Development-only opt-in: production/preview builds must keep the placeholder,
+// even if a caller or BOOKING_WIDGET_EXPERIMENT enables the experiment.
 export function Booking({
   experimentalWidget = false,
 }: {
@@ -19,7 +20,7 @@ export function Booking({
       aria-label="Бронирование"
       className="border border-[#d9d9d9] bg-background py-6"
     >
-      {experimentalWidget ? (
+      {process.env.NODE_ENV === "development" && experimentalWidget ? (
         <BroniruiWidget fallback={<BookingPlaceholder />} />
       ) : (
         <BookingPlaceholder />
