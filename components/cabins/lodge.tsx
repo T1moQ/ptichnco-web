@@ -2,14 +2,12 @@ import { Container } from "@/components/ui/container";
 import { NavigationLink } from "@/components/ui/navigation-link";
 import type { LodgeData } from "@/data/cabins";
 import { LodgeGallery } from "./gallery/lodge-gallery";
+import { getLodgeGalleryLayout } from "./gallery/lodge-gallery-layout";
 
 export function Lodge({ lodge }: { lodge: LodgeData }) {
   const headingId = `lodge-${lodge.slug}-heading`;
-  const wideLeft = lodge.composition === "wide-left";
-  const stackedBelow = lodge.composition === "stacked-below-right";
-  const wideBelow = lodge.composition === "wide-below-left";
-  const asymmetricBelow = lodge.composition === "asymmetric-below-center";
-  const copyAbove = stackedBelow || wideBelow || asymmetricBelow;
+  const layout = getLodgeGalleryLayout(lodge.composition);
+  const { wideLeft, stackedBelow, wideBelow, asymmetricBelow, below: copyAbove } = layout;
 
   return (
     <section aria-labelledby={headingId} className={`bg-[#f7f5f0] py-9 text-[#222] ${
@@ -34,7 +32,7 @@ export function Lodge({ lodge }: { lodge: LodgeData }) {
           ? "lg:grid-cols-[minmax(0,997fr)_minmax(0,283fr)] lg:gap-8"
           : "lg:grid-cols-[minmax(0,380fr)_minmax(0,872fr)] lg:gap-10"
         }`}>
-          <LodgeGallery name={lodge.name} photos={lodge.photos} composition={lodge.composition} />
+          <LodgeGallery name={lodge.name} photos={lodge.photos} layout={layout} />
           <div className={`flex min-w-0 flex-col gap-(--space-large) text-center lg:row-start-1 ${
             copyAbove
               ? `lg:col-start-1 lg:gap-(--space-small) ${asymmetricBelow ? "lg:text-center" : stackedBelow ? "lg:text-right" : "lg:text-left"}`

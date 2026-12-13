@@ -3,15 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { encodeStaticImage } from "@/lib/static-image";
 import type { LodgeData } from "@/data/cabins";
-import { LodgeGallery } from "../gallery/lodge-gallery";
+import { CabinHeroGallery } from "../gallery/cabin-hero-gallery";
 import "./cabin-details.css";
 
 export function CabinHero({ cabin }: { cabin: LodgeData }) {
   return (
     <section aria-labelledby="cabin-heading" className="cabin-hero">
-      <LodgeGallery
+      <CabinHeroGallery
         key={cabin.slug}
-        variant="hero"
         name={cabin.name}
         photos={cabin.detailPhotos ?? cabin.photos}
       />

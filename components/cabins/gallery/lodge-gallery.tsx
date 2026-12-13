@@ -1,25 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import type { CSSProperties } from "react";
 import { encodeStaticImage } from "@/lib/static-image";
 import type { LodgeData } from "@/data/cabins";
+import { GalleryPagination } from "./gallery-pagination";
+import { useGalleryNavigation } from "./use-gallery-navigation";
+import type { LodgeGalleryLayout } from "./lodge-gallery-layout";
 
 export function LodgeGallery({
   name,
   photos,
-  composition = "portraits-right",
-  variant = "catalogue",
-}: Pick<LodgeData, "name" | "photos" | "composition"> & {
-  variant?: "catalogue" | "hero";
-}) {
-  const isHero = variant === "hero";
-  const wideLeft = composition === "wide-left";
-  const stackedBelow = composition === "stacked-below-right";
-  const wideBelow = composition === "wide-below-left";
-  const asymmetricBelow = composition === "asymmetric-below-center";
-  const galleryBelow = stackedBelow || wideBelow || asymmetricBelow;
-  const isSlider = photos.length > 1 && (isHero || !stackedBelow);
+  layout,
+}: Pick<LodgeData, "name" | "photos"> & { layout: LodgeGalleryLayout }) {
+  const { wideLeft, stackedBelow, wideBelow, asymmetricBelow, below: galleryBelow } = layout;
+  const isSlider = photos.length > 1 && !stackedBelow;
+  const { trackRef, activeIndex, canNavigate, syncActiveSlide, onKeyDown } =
+    useGalleryNavigation(photos.length, isSlider);
   const sizes = stackedBelow
     ? "(min-width: 1440px) 427px, (min-width: 1024px) calc((100vw - 160px) / 3), calc(100vw - 32px)"
     : wideBelow
@@ -27,98 +24,6 @@ export function LodgeGallery({
       : wideLeft
         ? "(min-width: 1440px) 997px, (min-width: 1024px) calc((100vw - 160px) * 0.779), calc((100vw - 32px) * 2.25)"
         : "(min-width: 1440px) 284px, (min-width: 1024px) 20vw, calc(100vw - 32px)";
-  const trackRef = useRef<HTMLOListElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const syncActiveSlide = useCallback(() => {
-    const track = trackRef.current;
-    if (!track || track.clientWidth === 0) return;
-    // Mobile slides occupy the full track width, with no gap. Clamping also
-    // handles Safari's elastic overscroll. Desktop has no horizontal overflow.
-    const index = Math.round(track.scrollLeft / track.clientWidth);
-    setActiveIndex(Math.max(0, Math.min(photos.length - 1, index)));
-  }, [photos.length]);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !isSlider) return;
-    const observer = new ResizeObserver(syncActiveSlide);
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, [syncActiveSlide, isSlider]);
-
-  function onKeyDown(event: KeyboardEvent<HTMLOListElement>) {
-    const track = trackRef.current;
-    if (!track || !isSlider || track.scrollWidth <= track.clientWidth) return;
-    let target: number;
-    switch (event.key) {
-      case "ArrowRight": target = activeIndex + 1; break;
-      case "ArrowLeft": target = activeIndex - 1; break;
-      case "Home": target = 0; break;
-      case "End": target = photos.length - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    track.scrollTo({
-      left: Math.max(0, Math.min(photos.length - 1, target)) * track.clientWidth,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  }
-
-  const pagination = isSlider && (
-    <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center lg:hidden">
-      <div aria-hidden="true" className="flex h-6 items-center gap-2.5 rounded-full bg-black/20 px-4">
-        {photos.map(({ image }, index) => (
-          <span
-            key={image.src}
-            className={`h-2.5 rounded-full bg-[#797979] ${index === activeIndex ? "w-6" : "w-2.5"}`}
-          />
-        ))}
-      </div>
-      <span role="status" aria-atomic="true" className="sr-only">
-        Фото {activeIndex + 1} из {photos.length}
-      </span>
-    </div>
-  );
-
-  if (isHero) {
-    return (
-      <div className="relative h-full min-w-0">
-        <ol
-          ref={trackRef}
-          tabIndex={isSlider ? 0 : undefined}
-          aria-label={`Фотографии дома «${name}».${isSlider ? " Для пролистывания используйте стрелки влево и вправо." : ""}`}
-          onScroll={isSlider ? syncActiveSlide : undefined}
-          onKeyDown={isSlider ? onKeyDown : undefined}
-          className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline focus-visible:-outline-offset-4 [&::-webkit-scrollbar]:hidden lg:overflow-x-hidden"
-        >
-          {photos.map(({ image, alt, objectPosition, desktopObjectPosition }, index) => (
-            <li
-              key={image.src}
-              aria-label={`${index + 1} из ${photos.length}`}
-              className={`relative h-full min-w-0 shrink-0 basis-full snap-start snap-always${index > 0 ? " lg:hidden" : ""}`}
-            >
-              <Image
-                src={encodeStaticImage(image)}
-                alt={alt}
-                fill
-                sizes="100vw"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
-                placeholder="blur"
-                className="object-cover [object-position:var(--lodge-image-position)] lg:[object-position:var(--lodge-desktop-image-position)]"
-                style={{
-                  "--lodge-image-position": objectPosition ?? "center",
-                  "--lodge-desktop-image-position": desktopObjectPosition ?? objectPosition ?? "center",
-                } as CSSProperties}
-              />
-            </li>
-          ))}
-        </ol>
-        {pagination}
-      </div>
-    );
-  }
 
   return (
     <div className={`relative min-w-0 ${galleryBelow
@@ -127,8 +32,8 @@ export function LodgeGallery({
     }`}>
       <ol
         ref={trackRef}
-        tabIndex={isSlider ? 0 : undefined}
-        aria-label={`Фотографии дома «${name}».${isSlider ? " Для пролистывания используйте стрелки влево и вправо." : ""}`}
+        tabIndex={canNavigate ? 0 : undefined}
+        aria-label={`Фотографии дома «${name}».${canNavigate ? " Для пролистывания используйте стрелки влево и вправо." : ""}`}
         onScroll={isSlider ? syncActiveSlide : undefined}
         onKeyDown={isSlider ? onKeyDown : undefined}
         className={stackedBelow
@@ -178,7 +83,7 @@ export function LodgeGallery({
           </li>
         ))}
       </ol>
-      {pagination}
+      {isSlider && <GalleryPagination photos={photos} activeIndex={activeIndex} />}
     </div>
   );
 }
