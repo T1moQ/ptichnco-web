@@ -13,7 +13,7 @@ export function NavigationLink({ text, href, variant = "arrow" }: NavigationLink
       href={href}
       className={`inline-flex min-h-(--control-min-height) items-center ${
         variant === "arrow"
-          ? "text-ui gap-(--space-small) text-[#797979] no-underline hover:underline"
+          ? "text-ui gap-(--space-small) text-[#6f6f6f] no-underline hover:underline"
           : "text-body"
       }`}
     >

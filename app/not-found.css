@@ -1,0 +1,95 @@
+/* Geometry from the supplied 320×1428 and 1440×1202 references.
+ * Minimum height preserves the composition while allowing text zoom to grow it. */
+.not-found {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 42.875rem;
+  padding: 11.25rem var(--space-medium) var(--space-section);
+  background: var(--header-control-color);
+  color: var(--background);
+  text-align: center;
+}
+
+.not-found__watermark {
+  position: absolute;
+  z-index: -1;
+  top: 4.625rem;
+  left: 50%;
+  width: calc(100% - 0.625rem);
+  height: 29.1875rem;
+  overflow: hidden;
+  transform: translateX(-50%);
+  filter: brightness(0) invert(1);
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.not-found__logo {
+  position: absolute;
+  left: 50%;
+  width: 26rem;
+  max-width: none;
+  height: auto;
+  /* Match the PNG's 416×467 mark, clipped to 310px at the 320px layout.
+   * Scale the existing SVG without changing its source or other instances. */
+  transform: translateX(-50%) scaleY(1.11342);
+  transform-origin: center top;
+}
+
+.not-found__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found__heading {
+  max-width: 14rem;
+  margin-top: var(--space-large);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+.not-found__button {
+  --action-background: #000;
+  min-height: 3.5rem;
+  margin-top: var(--space-large);
+  padding-inline: 0.875rem;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .not-found {
+    min-height: 44rem;
+    padding-top: 11rem;
+  }
+
+  .not-found__watermark {
+    top: 0;
+    width: 49.5rem;
+    height: 44rem;
+  }
+
+  .not-found__logo {
+    width: 49.5rem;
+    /* Desktop reference: 792×704. */
+    transform: translateX(-50%) scaleY(0.88162);
+  }
+
+  .not-found__code {
+    font-size: var(--text-heading-2);
+    line-height: var(--text-heading-2--line-height);
+  }
+
+  .not-found__heading {
+    max-width: 40rem;
+    font-weight: 600;
+    line-height: var(--text-editorial-quote--line-height);
+  }
+
+  .not-found__button {
+    margin-top: 0.75rem;
+  }
+}

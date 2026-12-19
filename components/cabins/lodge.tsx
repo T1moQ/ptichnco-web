@@ -20,7 +20,7 @@ export function Lodge({ lodge }: { lodge: LodgeData }) {
           <h2 id={headingId} className="text-heading-1 lg:text-heading-2 lg:font-normal lg:tracking-normal">
             {lodge.name}
           </h2>
-          <p className="text-heading-2 font-normal tracking-normal text-[#797979] lg:text-xl lg:leading-7">
+          <p className="text-heading-2 font-normal tracking-normal text-[#6f6f6f] lg:text-xl lg:leading-7">
             {lodge.subtitle}
           </p>
         </header>

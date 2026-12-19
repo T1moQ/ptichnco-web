@@ -26,6 +26,7 @@
   }
 
   .amenities-option[aria-pressed="true"] {
-    color: var(--header-control-color);
+    /* Small labels need 4.5:1; the icon keeps the original brand accent. */
+    color: var(--action-hover-background);
   }
 }

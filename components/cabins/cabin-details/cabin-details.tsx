@@ -88,7 +88,7 @@ export function AboutCabin({ cabin }: { cabin: LodgeData }) {
             )}
             <Button
               href="#booking"
-              className="mt-auto min-h-14 w-full rounded-xl border-0 bg-(--header-control-color) text-background"
+              className="mt-auto min-h-14 w-full rounded-xl border-0 bg-[#916c56] text-background"
             >
               Забронировать
             </Button>
