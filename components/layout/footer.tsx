@@ -69,6 +69,17 @@ export function Footer() {
             </a>
           </p>
         </address>
+        <p className="text-body-small mt-(--space-medium) max-w-full text-foreground">
+          Номер реестровой записи —{" "}
+          <a
+            href="https://tourism.fsa.gov.ru/ru/resorts/hotels/58267f3f-bed3-11f0-bb08-b76a90f5febd/about-resort"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap"
+          >
+            C042025013826
+          </a>
+        </p>
       </Container>
     </footer>
   );

@@ -30,10 +30,25 @@ export type LodgeData = {
   // the desktop mini gallery. Mobile shows the entire array in the Hero.
   detailPhotos?: readonly [LodgePhoto, ...LodgePhoto[]];
   detailedDescription?: readonly string[];
-  characteristics?: readonly { label: string; value: string }[];
+  // Omit to use the shared defaults; provide a list to override for this house.
+  characteristics?: readonly { label: string; value?: string }[];
   slug: string;
   composition?: LodgeComposition;
 };
+
+// Temporary shared characteristics until individual house specifications arrive.
+export const defaultCabinCharacteristics: NonNullable<LodgeData["characteristics"]> = [
+  { label: "Площадь с учётом второго этажа", value: "35 м²" },
+  { label: "Максимальное количество гостей", value: "4" },
+  { label: "Спальные места", value: "2" },
+  { label: "Санузел с душем, массажной зоной для стоп и тёплым полом" },
+  { label: "Косметические принадлежности и полотенца" },
+  { label: "Холодильник" },
+  { label: "Электрочайник" },
+  { label: "СВЧ-печь" },
+  { label: "Набор посуды" },
+  { label: "Терраса-балкончик" },
+];
 
 export const cabins: readonly LodgeData[] = [
   {
@@ -75,12 +90,6 @@ export const cabins: readonly LodgeData[] = [
     description: ["Воздушный, спокойный интерьер с самым лучшим видом на луг и горы."],
     detailedDescription: [
       "Необыкновенный дом с высотой купола 5,5 м в самой высокой точке! Это даёт огромное воздушное пространство над головой, дарит глубокий сон и расширяет пространство внутри и снаружи. На верхнем уровне расположилась чил-аут зона со спальным местом — дети будут в восторге!",
-    ],
-    characteristics: [
-      { label: "Площадь со вторым этажом", value: "39 м²" },
-      { label: "Высота купола", value: "5,5 м" },
-      { label: "Количество гостей", value: "до 4" },
-      { label: "Спальные места", value: "2" },
     ],
     detailPhotos: [
       {

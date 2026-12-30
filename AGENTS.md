@@ -66,6 +66,16 @@ When sources disagree, **flag the conflict and ask**. Do not silently use an old
 
 At the time of this draft, Codex was installed and the Next.js dependencies had been added to the local `ptichnco-web` directory, but the application scaffold had not yet been independently verified. First complete and validate project setup; next port Figma Foundations, then build the shared layout and the approved pages incrementally.
 
+## Execution efficiency
+
+- Keep verification proportional to the scope of changes.
+- Do not create new tests unless explicitly requested.
+- Do not create temporary diagnostic scripts unless requested.
+- Do not investigate unrelated environmental issues.
+- If a check fails for an unrelated reason, report it and stop.
+- Run full regression only when explicitly requested.
+- Keep progress updates and final reports concise.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

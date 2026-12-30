@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { encodeStaticImage } from "@/lib/static-image";
-import type { LodgeData } from "@/data/cabins";
+import { defaultCabinCharacteristics, type LodgeData } from "@/data/cabins";
 import { CabinHeroGallery } from "../gallery/cabin-hero-gallery";
 import "./cabin-details.css";
 
@@ -59,6 +59,7 @@ export function AboutCabin({ cabin }: { cabin: LodgeData }) {
   const description = cabin.detailedDescription?.length
     ? cabin.detailedDescription
     : cabin.description;
+  const characteristics = cabin.characteristics ?? defaultCabinCharacteristics;
 
   return (
     <section aria-labelledby="about-cabin-heading" className="cabin-about bg-[#f7f5f0] text-[#222]">
@@ -71,19 +72,18 @@ export function AboutCabin({ cabin }: { cabin: LodgeData }) {
             {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <div className="cabin-about__details">
-            {!!cabin.characteristics?.length && (
+            {!!characteristics.length && (
               <div>
                 <h3 className="text-heading-3 mb-(--space-large) lg:mb-(--space-medium) lg:text-center">
                   Характеристики
                 </h3>
-                <dl className="text-body lg:text-[1.375rem] lg:leading-[2.125rem]">
-                  {cabin.characteristics.map(({ label, value }) => (
-                    <div key={label}>
-                      <dt className="inline">{label}</dt>{" — "}
-                      <dd className="inline">{value}</dd>
-                    </div>
+                <ul role="list" className="text-body lg:text-[1.375rem] lg:leading-[2.125rem]">
+                  {characteristics.map(({ label, value }) => (
+                    <li key={label}>
+                      {label}{value && <> — <span className="whitespace-nowrap">{value}</span></>}
+                    </li>
                   ))}
-                </dl>
+                </ul>
               </div>
             )}
             <Button
